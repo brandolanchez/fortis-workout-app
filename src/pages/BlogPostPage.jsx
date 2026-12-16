@@ -53,22 +53,52 @@ const splitForMidCta = (body) => {
   return [body.slice(0, cut), body.slice(cut)];
 };
 
-const MidCta = () => (
-  <aside className="my-10 rounded-lg border border-fortis-gold/60 bg-stone-900 p-6">
-    <p className="font-heading text-2xl text-white">¿Prefieres aprenderlo entrenando?</p>
-    <p className="mt-2 text-lg">
-      Entrenamos en grupo en las barras de la Vereda del Lago, de lunes a sábado. $35 al mes por tres sesiones a la semana.
-    </p>
-    <a
-      href={waLink(WA_MESSAGES.entrenar)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-4 inline-flex items-center gap-2 font-bold text-fortis-gold underline underline-offset-4 hover:text-white"
-    >
-      <FaWhatsapp size={18} /> Consultar por WhatsApp
-    </a>
-  </aside>
-);
+const MidCta = ({ variant }) => {
+  if (variant === 'patrocinios') {
+    return (
+      <aside className="my-10 rounded-lg border border-fortis-gold/60 bg-stone-900 p-6">
+        <p className="font-heading text-2xl text-white">¿Tu empresa evalúa inversión social deportiva en el Zulia?</p>
+        <p className="mt-2 text-lg">
+          Descarga el dossier técnico de Endurance at the Limit (09 de enero de 2027, Maracaibo) o revisa nuestra estructura de categorías, reglamento y modalidades de alianza.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-5">
+          <a
+            href="https://endurance.fortisworkout.org/docs/endurance-dossier-patrocinio-2026.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-bold text-fortis-gold underline underline-offset-4 hover:text-white"
+          >
+            Descargar Dossier PDF
+          </a>
+          <a
+            href="https://endurance.fortisworkout.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-bold text-stone-200 underline underline-offset-4 hover:text-fortis-gold"
+          >
+            Ver Endurance at the Limit
+          </a>
+        </div>
+      </aside>
+    );
+  }
+  return (
+    <aside className="my-10 rounded-lg border border-fortis-gold/60 bg-stone-900 p-6">
+      <p className="font-heading text-2xl text-white">¿Prefieres aprenderlo entrenando?</p>
+      <p className="mt-2 text-lg">
+        Entrenamos en grupo en las barras de la Vereda del Lago, de lunes a sábado. $35 al mes por tres sesiones a la semana.
+      </p>
+      <a
+        href={waLink(WA_MESSAGES.entrenar)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex items-center gap-2 font-bold text-fortis-gold underline underline-offset-4 hover:text-white"
+      >
+        <FaWhatsapp size={18} /> Consultar por WhatsApp
+      </a>
+    </aside>
+  );
+};
 
 const BlogPostPage = () => {
   const { slug } = useParams();
@@ -131,7 +161,7 @@ const BlogPostPage = () => {
         </ReactMarkdown>
         {secondHalf && (
           <>
-            <MidCta />
+            <MidCta variant={post.cta} />
             <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
               {secondHalf}
             </ReactMarkdown>
@@ -159,21 +189,49 @@ const BlogPostPage = () => {
           url={canonicalFor(`/blog/${slug}`)}
         />
 
-        <aside className="mt-14 rounded-lg bg-fortis-gold text-black p-6 md:p-8">
-          <p className="font-heading text-3xl md:text-4xl leading-tight">Entrena con nosotros en la Vereda del Lago</p>
-          <p className="mt-3 text-lg">
-            Barras del Parque Vereda del Lago, diagonal a las gradas. {SCHEDULE}
-          </p>
-          <a
-            href={waLink(WA_MESSAGES.entrenar)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-3 bg-black text-white font-bold py-3 px-6 rounded-md hover:bg-stone-800"
-          >
-            <FaWhatsapp size={22} />
-            Quiero entrenar
-          </a>
-        </aside>
+        {post.cta === 'patrocinios' ? (
+          <aside className="mt-14 rounded-lg bg-fortis-gold text-black p-6 md:p-8">
+            <p className="font-heading text-3xl md:text-4xl leading-tight">Conversemos sobre alianzas e inversión social 2027</p>
+            <p className="mt-3 text-lg">
+              Endurance at the Limit — 3.ª Edición (09 de enero de 2027, Ecoland Club, Maracaibo) y calendario comunitario anual en el Zulia. Contacto directo: patrocinios@fortisworkout.org · +58 412-613-4013.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="https://wa.me/584126134013?text=Hola%20Brando%2C%20le%C3%AD%20el%20art%C3%ADculo%20sobre%20patrocinio%20deportivo%20y%20quisiera%20evaluar%20una%20alianza%20con%20Fortis%20Workout."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-black text-white font-bold py-3 px-6 rounded-md hover:bg-stone-800"
+              >
+                <FaWhatsapp size={22} />
+                Contactar a Dirección
+              </a>
+              <a
+                href="https://endurance.fortisworkout.org/docs/endurance-dossier-patrocinio-2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-2 border-black text-black font-bold py-3 px-6 rounded-md hover:bg-black hover:text-white transition-colors"
+              >
+                Descargar Dossier PDF
+              </a>
+            </div>
+          </aside>
+        ) : (
+          <aside className="mt-14 rounded-lg bg-fortis-gold text-black p-6 md:p-8">
+            <p className="font-heading text-3xl md:text-4xl leading-tight">Entrena con nosotros en la Vereda del Lago</p>
+            <p className="mt-3 text-lg">
+              Barras del Parque Vereda del Lago, diagonal a las gradas. {SCHEDULE}
+            </p>
+            <a
+              href={waLink(WA_MESSAGES.entrenar)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-3 bg-black text-white font-bold py-3 px-6 rounded-md hover:bg-stone-800"
+            >
+              <FaWhatsapp size={22} />
+              Quiero entrenar
+            </a>
+          </aside>
+        )}
       </article>
 
       {related.length > 0 && (

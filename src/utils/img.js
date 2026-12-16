@@ -11,6 +11,7 @@ const HAS_800 = new Set([
   '/assets/Img/nosotros/grupo-desktop.webp',
   '/assets/Img/nosotros/grupo-movil.webp',
   '/assets/Img/mochuelo/mochuelo-ilustracion.webp',
+  '/assets/Img/blog/patrocinio-deportivo-empresas.webp',
 ]);
 
 const WIDTHS = {
